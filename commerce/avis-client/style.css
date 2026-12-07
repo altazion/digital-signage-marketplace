@@ -1,0 +1,13 @@
+.layout { flex: 1; display: flex; gap: 4vmin; min-height: 0; }
+html[data-orientation="portrait"] .layout { flex-direction: column; }
+.copy { flex: 1 1 62%; display: flex; flex-direction: column; justify-content: center; gap: 2.4vmin; }
+.qm { font: 900 22vmin/.7 Georgia, serif; color: var(--tpl-accent); height: 10vmin; }
+.citation { font-size: 5.8vmin; line-height: 1.12; }
+html[data-orientation="portrait"] .citation { font-size: 7vmin; }
+.stars { font-size: 5vmin; letter-spacing: .6vmin; line-height: 1; color: var(--tpl-accent); }
+.stars .off { opacity: .3; }
+.by { font-size: 2.8vmin; }
+.art { flex: 1 1 38%; position: relative; display: grid; place-items: center; min-height: 0; }
+.art .blob { position: absolute; width: 50vmin; height: 50vmin; max-width: 100%; max-height: 100%; aspect-ratio: 1; border-radius: 50%; background: var(--tpl-accent); }
+.art img { position: relative; width: 80%; height: 80%; }
+.art.empty { display: none; }

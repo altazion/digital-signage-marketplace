@@ -1,0 +1,9 @@
+{
+  "format": "altazion-signage-market-1",
+  "name": "Templates Altazion",
+  "categories": {
+    "commerce": { "label": "Commerce", "order": 1 },
+    "animation": { "label": "Animation", "order": 2 },
+    "magasin": { "label": "Magasin", "order": 3 }
+  }
+}

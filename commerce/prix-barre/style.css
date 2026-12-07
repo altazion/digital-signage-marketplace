@@ -1,0 +1,14 @@
+.layout { flex: 1; display: flex; flex-direction: row-reverse; gap: 4vmin; min-height: 0; }
+html[data-orientation="portrait"] .layout { flex-direction: column; }
+.art { flex: 1 1 44%; position: relative; display: grid; place-items: center; min-height: 0; }
+.art img { width: 85%; height: 85%; }
+.stamp { position: absolute; top: 6%; left: 4%; width: 24vmin; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: var(--tpl-primary); color: #fff; font: 900 9vmin/1 var(--tpl-font-title); letter-spacing: -.04em; transform: rotate(-8deg); }
+.copy { flex: 1 1 56%; display: flex; flex-direction: column; justify-content: center; gap: 1.6vmin; }
+.titre { font-size: 6.6vmin; color: var(--tpl-primary); }
+html[data-fond="marque"] .titre { color: var(--tpl-accent); }
+.nom { font-size: 3.2vmin; font-weight: 700; }
+.price.ref { font-size: 6vmin; color: var(--tpl-muted); position: relative; align-self: flex-start; }
+.price.ref::after { content: ""; position: absolute; left: -4%; right: -4%; top: 52%; height: .6vmin; background: var(--tpl-primary); transform: rotate(-8deg); }
+.price.promo { font-size: 15vmin; color: var(--tpl-fg); }
+.fin { font-size: 2.8vmin; font-weight: 700; }
+.mention { font-size: 1.9vmin; flex: none; margin-top: 2vmin; }

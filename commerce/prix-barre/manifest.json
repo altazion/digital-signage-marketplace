@@ -1,0 +1,155 @@
+{
+  "schemaVersion": "signage-1",
+  "kind": "slide",
+  "template": {
+    "code": "altazion-prix-barre",
+    "name": "Offre prix barré",
+    "version": "1.0.0"
+  },
+  "entryPoint": "index.html",
+  "orientations": [
+    "landscape",
+    "portrait"
+  ],
+  "defaultDurationSeconds": 8,
+  "optionGroups": [
+    {
+      "code": "contenu",
+      "label": "Contenu",
+      "options": [
+        {
+          "key": "titre",
+          "label": "Titre",
+          "type": "text",
+          "defaultValue": "Prix choc",
+          "description": "24 caractères au plus."
+        },
+        {
+          "key": "nom",
+          "label": "Nom du produit",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "visuel",
+          "label": "Visuel",
+          "type": "image",
+          "description": "Ratio 1:1, fond transparent conseillé."
+        }
+      ]
+    },
+    {
+      "code": "prix",
+      "label": "Prix",
+      "options": [
+        {
+          "key": "prixReference",
+          "label": "Prix de référence (€)",
+          "type": "number",
+          "required": true,
+          "min": 0,
+          "description": "Prix le plus bas pratiqué au cours des 30 jours précédant la réduction."
+        },
+        {
+          "key": "prixRemise",
+          "label": "Prix remisé (€)",
+          "type": "number",
+          "required": true,
+          "min": 0
+        },
+        {
+          "key": "afficherPourcentage",
+          "label": "Afficher le pourcentage",
+          "type": "boolean",
+          "defaultValue": true,
+          "description": "Arrondi à l'entier. Masqué si le prix remisé n'est pas inférieur au prix de référence."
+        }
+      ]
+    },
+    {
+      "code": "offre",
+      "label": "Offre",
+      "options": [
+        {
+          "key": "finOffre",
+          "label": "Fin de l'offre",
+          "type": "dateTime",
+          "defaultValue": "slideValidityEnd",
+          "description": "Affichée « Jusqu'au dim. 30 nov. ». Par défaut, la fin de validité du slide."
+        },
+        {
+          "key": "mention",
+          "label": "Mention réglementaire",
+          "type": "text",
+          "defaultValue": "Prix de référence : prix le plus bas pratiqué au cours des 30 derniers jours."
+        }
+      ]
+    },
+    {
+      "code": "habillage",
+      "label": "Habillage",
+      "options": [
+        {
+          "key": "fond",
+          "label": "Fond",
+          "type": "choice",
+          "defaultValue": "clair",
+          "choices": [
+            {
+              "value": "clair",
+              "label": "Clair"
+            },
+            {
+              "value": "sombre",
+              "label": "Sombre"
+            },
+            {
+              "value": "marque",
+              "label": "Couleur principale"
+            }
+          ]
+        },
+        {
+          "key": "zoneSure",
+          "label": "Zone sûre",
+          "type": "choice",
+          "defaultValue": "standard",
+          "description": "Marge laissée libre sur chaque bord : 5 % en standard, 8 % pour un écran encastré en vitrine.",
+          "choices": [
+            {
+              "value": "standard",
+              "label": "Standard (5 %)"
+            },
+            {
+              "value": "vitrine",
+              "label": "Vitrine (8 %)"
+            }
+          ]
+        },
+        {
+          "key": "enseigne",
+          "label": "Nom de l'enseigne",
+          "type": "text",
+          "description": "Affiché en haut à gauche quand le kit de charte n'a pas de logo. 30 caractères au plus."
+        },
+        {
+          "key": "charte.lightLogo",
+          "label": "Logo (surcharge du kit)",
+          "type": "image",
+          "description": "Remplace le logo du kit de charte. PNG ou SVG transparent."
+        },
+        {
+          "key": "charte.primaryColor",
+          "label": "Couleur principale (surcharge du kit)",
+          "type": "color"
+        },
+        {
+          "key": "charte.accentColor",
+          "label": "Couleur d'accent (surcharge du kit)",
+          "type": "color",
+          "description": "Vérifiez le contraste avec le fond."
+        }
+      ]
+    }
+  ]
+}

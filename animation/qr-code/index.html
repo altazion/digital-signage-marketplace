@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr" data-fond="clair">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appel au QR code</title>
+<link rel="stylesheet" href="slide.css">
+<link rel="stylesheet" href="style.css">
+<script type="application/json" id="demo-values">{"titre":"Votre avis nous aide","texte":"30 secondes pour nous dire comment s'est passée votre visite.","url":"https://maisonarlo.example/avis","suivi":true,"libelle":"Scannez-moi","afficherUrl":true,"position":"droite","enseigne":"Maison Arlo","charte.primaryColor":"#b4472f","charte.accentColor":"#e9c46a"}</script>
+</head>
+<body>
+<div class="slide">
+  <div class="brand"><div class="logo"></div><span class="name"></span></div>
+  <div class="layout">
+    <div class="copy">
+      <p class="title titre"></p>
+      <div class="texte muted"></div>
+    </div>
+    <div class="code"><div class="qr"></div><div class="libelle"></div></div>
+  </div>
+  <div class="url muted"></div>
+</div>
+<script src="slide.js"></script>
+<script src="qrcode.js"></script>
+<script src="template.js"></script>
+</body>
+</html>
