@@ -1,0 +1,14 @@
+.layout { flex: 1; display: flex; align-items: center; gap: 7vmin; min-height: 0; }
+html[data-position="gauche"] .layout { flex-direction: row-reverse; }
+html[data-orientation="portrait"] .layout { flex-direction: column; align-items: stretch; justify-content: center; gap: 6vmin; }
+.copy { flex: 1 1 55%; display: flex; flex-direction: column; gap: 2.4vmin; }
+html[data-orientation="portrait"] .copy { flex: 0 0 auto; }
+.titre { font-size: 7.6vmin; }
+html[data-orientation="portrait"] .titre { font-size: 8.4vmin; }
+.texte { font-size: 3vmin; white-space: pre-line; }
+.code { flex: none; display: flex; flex-direction: column; align-items: center; gap: 2vmin; }
+.qr { width: 44vmin; aspect-ratio: 1; background: #fff; padding: 2vmin; border-radius: 2vmin; }
+html[data-orientation="portrait"] .qr { width: 58vmin; }
+.qr svg { display: block; width: 100%; height: 100%; }
+.libelle { font-size: 2.8vmin; font-weight: 800; }
+.url { font-size: 1.8vmin; flex: none; overflow-wrap: anywhere; }

@@ -1,0 +1,171 @@
+{
+  "schemaVersion": "signage-1",
+  "kind": "slide",
+  "template": {
+    "code": "altazion-message",
+    "name": "Message plein écran",
+    "version": "1.0.0"
+  },
+  "entryPoint": "index.html",
+  "orientations": [
+    "landscape",
+    "portrait"
+  ],
+  "defaultDurationSeconds": 8,
+  "optionGroups": [
+    {
+      "code": "contenu",
+      "label": "Contenu",
+      "options": [
+        {
+          "key": "titre",
+          "label": "Titre",
+          "type": "text",
+          "required": true,
+          "description": "60 caractères au plus."
+        },
+        {
+          "key": "texte",
+          "label": "Texte",
+          "type": "multilineText",
+          "description": "200 caractères au plus."
+        },
+        {
+          "key": "pied",
+          "label": "Pied de page",
+          "type": "text",
+          "description": "Conditions, mentions. 80 caractères au plus."
+        }
+      ]
+    },
+    {
+      "code": "fondImage",
+      "label": "Fond",
+      "options": [
+        {
+          "key": "image",
+          "label": "Image de fond",
+          "type": "image",
+          "description": "Recadrée pour remplir l'écran. Laisser vide pour un fond uni."
+        },
+        {
+          "key": "voile",
+          "label": "Voile sur l'image (%)",
+          "type": "number",
+          "min": 0,
+          "max": 80,
+          "defaultValue": 40,
+          "description": "Assombrit l'image pour garder le texte lisible."
+        }
+      ]
+    },
+    {
+      "code": "miseEnPage",
+      "label": "Mise en page",
+      "options": [
+        {
+          "key": "alignement",
+          "label": "Alignement",
+          "type": "choice",
+          "defaultValue": "gauche",
+          "choices": [
+            {
+              "value": "gauche",
+              "label": "Gauche"
+            },
+            {
+              "value": "centre",
+              "label": "Centré"
+            }
+          ]
+        },
+        {
+          "key": "taille",
+          "label": "Taille du titre",
+          "type": "choice",
+          "defaultValue": "L",
+          "choices": [
+            {
+              "value": "M",
+              "label": "M"
+            },
+            {
+              "value": "L",
+              "label": "L"
+            },
+            {
+              "value": "XL",
+              "label": "XL"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "habillage",
+      "label": "Habillage",
+      "options": [
+        {
+          "key": "fond",
+          "label": "Fond",
+          "type": "choice",
+          "defaultValue": "clair",
+          "choices": [
+            {
+              "value": "clair",
+              "label": "Clair"
+            },
+            {
+              "value": "sombre",
+              "label": "Sombre"
+            },
+            {
+              "value": "marque",
+              "label": "Couleur principale"
+            }
+          ]
+        },
+        {
+          "key": "zoneSure",
+          "label": "Zone sûre",
+          "type": "choice",
+          "defaultValue": "standard",
+          "description": "Marge laissée libre sur chaque bord : 5 % en standard, 8 % pour un écran encastré en vitrine.",
+          "choices": [
+            {
+              "value": "standard",
+              "label": "Standard (5 %)"
+            },
+            {
+              "value": "vitrine",
+              "label": "Vitrine (8 %)"
+            }
+          ]
+        },
+        {
+          "key": "enseigne",
+          "label": "Nom de l'enseigne",
+          "type": "text",
+          "description": "Affiché en haut à gauche quand le kit de charte n'a pas de logo. 30 caractères au plus."
+        },
+        {
+          "key": "charte.lightLogo",
+          "label": "Logo (surcharge du kit)",
+          "type": "image",
+          "description": "Remplace le logo du kit de charte. PNG ou SVG transparent."
+        },
+        {
+          "key": "charte.primaryColor",
+          "label": "Couleur principale (surcharge du kit)",
+          "type": "color"
+        },
+        {
+          "key": "charte.accentColor",
+          "label": "Couleur d'accent (surcharge du kit)",
+          "type": "color",
+          "description": "Vérifiez le contraste avec le fond."
+        }
+      ]
+    }
+  ]
+}

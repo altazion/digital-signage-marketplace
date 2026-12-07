@@ -1,0 +1,46 @@
+/* Socle commun des templates Altazion (copié dans chaque package par _tools/sync_shared.py : ne pas modifier la copie).
+   Les couleurs, polices et logos viennent du kit de charte (--charte-*), avec un repli quand le slide n'a pas de kit. */
+:root {
+  --tpl-primary: var(--charte-primary, #624675);
+  --tpl-accent: var(--charte-accent, #f2b84b);
+  --tpl-bg-light: var(--charte-bg-light, #f7f5f2);
+  --tpl-bg-dark: var(--charte-bg-dark, #141216);
+  --tpl-font-title: var(--charte-font-title, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif);
+  --tpl-font-text: var(--charte-font-text, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif);
+  --tpl-safe: 5vmin;
+  --tpl-bg: var(--tpl-bg-light);
+  --tpl-fg: #161616;
+  --tpl-muted: rgba(22, 22, 22, .62);
+  --tpl-card: rgba(255, 255, 255, .72);
+  --tpl-price: var(--tpl-primary);
+  --tpl-logo: var(--charte-logo-light, none);
+}
+html[data-fond="sombre"] { --tpl-bg: var(--tpl-bg-dark); --tpl-fg: #fff; --tpl-muted: rgba(255, 255, 255, .68); --tpl-card: rgba(255, 255, 255, .08); --tpl-price: var(--tpl-accent); --tpl-logo: var(--charte-logo-dark, var(--charte-logo-light, none)); }
+html[data-fond="marque"] { --tpl-bg: var(--tpl-primary); --tpl-fg: #fff; --tpl-muted: rgba(255, 255, 255, .78); --tpl-card: rgba(255, 255, 255, .12); --tpl-price: var(--tpl-accent); --tpl-logo: var(--charte-logo-dark, var(--charte-logo-light, none)); }
+html[data-zone="vitrine"] { --tpl-safe: 8vmin; }
+
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+body {
+  background: var(--tpl-bg); color: var(--tpl-fg);
+  font: 400 3vmin/1.35 var(--tpl-font-text);
+  -webkit-font-smoothing: antialiased; cursor: none; user-select: none;
+}
+.slide { position: absolute; inset: 0; padding: var(--tpl-safe); display: flex; flex-direction: column; }
+.title { font-family: var(--tpl-font-title); font-weight: 800; line-height: 1; letter-spacing: -.02em; margin: 0; overflow-wrap: anywhere; }
+.muted { color: var(--tpl-muted); }
+[hidden] { display: none !important; }
+
+/* Marque : logo du kit (ou surcharge), sinon nom de l'enseigne */
+.brand { height: 6vmin; display: flex; align-items: center; gap: 1.6vmin; font: 800 3.4vmin/1 var(--tpl-font-title); white-space: nowrap; flex: none; position: relative; z-index: 3; }
+.brand .logo { height: 100%; aspect-ratio: 3 / 1; background: var(--tpl-logo) left center / contain no-repeat; }
+.brand .logo[hidden] + .name::before { content: ""; display: inline-block; width: 2.6vmin; height: 2.6vmin; border-radius: 50%; background: var(--tpl-accent); margin-right: 1.4vmin; vertical-align: -.2vmin; }
+
+/* Prix : euros en grand, centimes en exposant */
+.price { font-family: var(--tpl-font-title); font-weight: 900; letter-spacing: -.03em; line-height: 1; white-space: nowrap; color: var(--tpl-price); }
+.price sup { font-size: .45em; vertical-align: .9em; margin-left: .06em; }
+
+.media-fit { width: 100%; height: 100%; object-fit: contain; display: block; }
+.media-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
